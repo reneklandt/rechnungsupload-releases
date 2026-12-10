@@ -13,6 +13,7 @@ Dieses Repository enthält nur die **fertigen Versionen**. Es ist zugleich die U
 |---|---|
 | `RechnungsUpload.exe` | **Empfohlen.** Ohne Python, einfach starten. Microsoft Edge wird gebraucht (bei Windows 10/11 dabei). |
 | `RechnungsUpload-x.y.z.zip` | Python-Fassung: entpacken und `installieren.bat` ausführen |
+| `Anleitung.html` | Bebilderte Anleitung zum Öffnen im Browser |
 
 ![Übersicht](docs/uebersicht.png)
 
@@ -34,7 +35,7 @@ Es wird nichts weiter installiert. Die Daten liegen hier:
 - Einstellungen und Verlauf in `%APPDATA%\RechnungsUpload`
 - Passwörter in der Windows-Anmeldeinformationsverwaltung
 
-Die ausführliche Anleitung steht im Programm unter **Hilfe → Anleitung**.
+Die ausführliche, bebilderte Anleitung liegt als `Anleitung.html` an jedem Release. Im Programm öffnen Sie sie über **Hilfe → Anleitung**.
 
 ## Updates
 
