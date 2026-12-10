@@ -11,26 +11,27 @@ Dieses Repository enthält nur die **fertigen Versionen**. Es ist zugleich die U
 
 | Datei | Für wen |
 |---|---|
-| `RechnungsUpload.exe` | Das Programm. Einfach starten, keine Installation nötig. Microsoft Edge wird gebraucht (bei Windows 10/11 dabei). |
+| `RechnungsUpload.exe` | Das Programm. Einfach starten. Microsoft Edge wird gebraucht (bei Windows 10/11 dabei). |
 | `Anleitung.html` | Bebilderte Anleitung zum Öffnen im Browser |
+| `RechnungsUpload-app.zip` | Schnelle Programmfassung. Die holt sich das Programm selbst, nicht von Hand herunterladen. |
 
 ![Übersicht](docs/uebersicht.png)
 
 ## Kurzanleitung
 
 1. `RechnungsUpload.exe` in einen Ordner legen und starten. Wer eine `voreinstellungen.json` vom Einrichter bekommen
-   hat, legt sie daneben.
+   hat, legt sie daneben. Beim ersten Start holt das Programm einmalig seine schnelle Fassung nach
+   `%LOCALAPPDATA%\RechnungsUpload\app` und legt das Symbol **RechnungsUpload** auf Desktop und Startmenü.
+   Danach immer über dieses Symbol starten – es öffnet sich in Sekunden.
 2. Diese Reiter ausfüllen:
    - **Ordner:** den Rechnungsordner
    - **Steuerbüro-Portal:** Adresse, Benutzer und Passwort
    - **Mail (Anmeldecode):** das Postfach, an das der Code geht
 3. **Verbindung testen** klicken.
-4. **Zeitplan → Automatisch im Hintergrund hochladen** anhaken und auf **Speichern** klicken. Dabei passiert Folgendes:
-   - Die EXE kopiert sich nach `%LOCALAPPDATA%\RechnungsUpload`.
-   - Sie legt das Symbol **RechnungsUpload** auf dem Desktop und im Startmenü an.
-   - Die Windows-Aufgabenplanung startet sie stündlich, auch nach einem Neustart, solange ein Benutzer angemeldet ist.
+4. **Zeitplan → Automatisch im Hintergrund hochladen** anhaken und auf **Speichern** klicken. Die Windows-Aufgabenplanung
+   startet das Programm dann stündlich, auch nach einem Neustart, solange ein Benutzer angemeldet ist.
 
-Es wird nichts weiter installiert. Die Daten liegen hier:
+Außer der schnellen Fassung in `%LOCALAPPDATA%\RechnungsUpload` wird nichts installiert. Die Daten liegen hier:
 - Einstellungen und Verlauf in `%APPDATA%\RechnungsUpload`
 - Passwörter in der Windows-Anmeldeinformationsverwaltung
 
