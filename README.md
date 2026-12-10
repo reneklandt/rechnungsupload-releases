@@ -11,7 +11,7 @@ Mandantenportal des Steuerbüros hochlädt**. Entwickelt und getestet wurde es m
 - meldet sich **vollautomatisch** an, inklusive **Sicherheitscode per E-Mail**. Den Code liest das Programm per IMAP aus dem Postfach.
 - nutzt den **„Schnellupload“** des Portals und prüft, ob die Datei wirklich übertragen und als Beleg angelegt wurde.
 - läuft **im Hintergrund** über die Windows-Aufgabenplanung, standardmäßig stündlich, auch nach einem Neustart.
-- führt einen **Verlauf** und zeigt unter **„Was gerade passiert“** die laufenden Schritte. Ein Klick auf einen Dateinamen öffnet die PDF.
+- führt einen **Verlauf** und zeigt unter **„Was gerade passiert“** die laufenden Schritte. Ein Doppelklick auf einen Dateinamen öffnet die PDF.
 - **Auswahl beim Hochladen:** Von Hand lädt man nur die angehakten Rechnungen hoch, z. B. 7 von 10.
 - **Umbenennen**, auch **nach Muster mit Angaben aus der PDF**, z. B. `{rdatum}_{absender}_{rnr}`, mit Vorschau und „Rückgängig“.
 - **Ablage nach dem Upload**, z. B. in `hochgeladen\{jahr}`.
@@ -100,7 +100,7 @@ Lassen Sie die Automatik nur auf **einem** PC laufen, sonst wird doppelt hochgel
 ## Übersicht und Verlauf
 
 - Die **Übersicht** zeigt alle Uploads, Fehler, Umbenennungen und Verschiebungen.
-  - Ein **Klick auf den Dateinamen** öffnet die PDF, auch wenn sie inzwischen verschoben wurde.
+  - Ein **Doppelklick auf den Dateinamen** öffnet die PDF, auch wenn sie inzwischen verschoben wurde.
   - Ein **Doppelklick auf den Hinweis** zeigt den ganzen Eintrag.
 - **„Was gerade passiert“** unten im Fenster zeigt die laufenden Kernschritte, etwa „Warte auf den Anmeldecode …“ oder
   „Hochgeladen: Rechnung.pdf“. Alle Einzelheiten stehen unter **Protokoll**.
