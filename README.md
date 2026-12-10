@@ -12,6 +12,7 @@ Mandantenportal des Steuerbüros hochlädt**. Entwickelt und getestet wurde es m
 - nutzt den **„Schnellupload“** des Portals und prüft, ob die Datei wirklich übertragen und als Beleg angelegt wurde.
 - läuft **im Hintergrund** über die Windows-Aufgabenplanung, standardmäßig stündlich, auch nach einem Neustart.
 - führt einen **Verlauf** und zeigt unter **„Was gerade passiert“** die laufenden Schritte. Ein Doppelklick auf einen Dateinamen öffnet die PDF.
+- **Rechnungen aus dem Postfach:** holt PDF-Anhänge aus bis zu zwei Mail-Postfächern in den Rechnungsordner. Hochgeladen wird erst nach **Ihrer Freigabe**.
 - **Auswahl beim Hochladen:** Von Hand lädt man nur die angehakten Rechnungen hoch, z. B. 7 von 10.
 - **Umbenennen**, auch **nach Muster mit Angaben aus der PDF**, z. B. `{rdatum}_{absender}_{rnr}`, mit Vorschau und „Rückgängig“.
 - **Ablage nach dem Upload**, z. B. in `hochgeladen\{jahr}`.
@@ -67,6 +68,7 @@ haben Vorrang. Updates überschreiben diese Datei nie.
 | **Ordner** | Rechnungsordner, z. B. `\\nas\buero\Rechnungen`, optional mit Unterordnern. NAS-Benutzer nur, wenn Windows die Freigabe nicht selbst öffnen kann. |
 | **Steuerbüro-Portal** | Portal-Adresse (endet meist auf `/html/`), Benutzer, Passwort |
 | **Mail (Anmeldecode)** | IMAP-Server, Port (meist 993), Benutzer, Passwort, Ordner (meist `INBOX`). Optional: Code-Mail nach dem Lesen löschen. |
+| **Postfach** | optional: bis zu zwei Postfächer, aus denen Rechnungen per Mail geholt werden. Upload erst nach Freigabe. |
 | **Benachrichtigung** | optional: Überwachungsadresse und Monatsbericht per Mail |
 | **Zeitplan** | Haken bei „Automatisch im Hintergrund hochladen“, Intervall in Minuten, Updates |
 
@@ -119,6 +121,25 @@ Lassen Sie die Automatik nur auf **einem** PC laufen, sonst wird doppelt hochgel
 Der automatische Lauf fragt nicht nach. Er lädt alle neuen Rechnungen hoch, die nicht ausgeschlossen sind.
 
 ![Auswahl beim Hochladen](docs/auswahl.png)
+
+## Rechnungen aus dem Postfach – erst nach Freigabe
+
+Kommen Rechnungen per Mail, kann das Programm bis zu **zwei Postfächer** mitlesen, z. B. `rechnungen@ihre-firma.de` und
+`buero@ihre-firma.de` (Reiter **Postfach**, umschalten mit **Postfach 1** / **Postfach 2**). Jedes Postfach hat eigene
+Zugangsdaten und eine eigene Ablage. Die Freigabeliste ist gemeinsam.
+
+- Bei jedem Lauf werden neue Mails gelesen und ihre **PDF-Anhänge im Rechnungsordner** gespeichert, auf Wunsch in einem
+  Unterordner wie `Postfach\{jahr}`. Mails ohne PDF bleiben unbeachtet.
+- Diese Rechnungen werden **nicht automatisch hochgeladen**. Sie stehen unter **Warten auf Freigabe**, in der Übersicht
+  erscheint das Schild „✉ 3 freigeben“, und Windows meldet sich nach einem automatischen Lauf.
+- **Doppelklick** öffnet die PDF zum Prüfen.
+- **Freigeben und jetzt hochladen** überträgt sofort, **Freigeben** beim nächsten Lauf.
+- **Ablehnen** sperrt die Rechnung dauerhaft, auf Wunsch wird die Datei gelöscht.
+- Jede Mail und jeder Anhang wird nur einmal geholt, auch wenn dieselbe Rechnung in beiden Postfächern liegt. Das Postfach wird **nur gelesen**: Das Programm löscht und verschiebt
+  nichts und markiert nichts als gelesen.
+- Liegt das Postfach beim selben Anbieter wie das für den Anmeldecode, bleibt der IMAP-Server leer.
+
+![Postfach mit Freigabe](docs/postfach.png)
 
 ## Dateien umbenennen
 
@@ -222,10 +243,10 @@ Für einen zweiten PC `einstellungen.json` und `hochgeladen.json` mitkopieren un
 ## Datenschutz
 
 - Zugangsdaten bleiben auf dem PC, die Passwörter in der Windows-Anmeldeinformationsverwaltung.
-- Das Postfach wird standardmäßig nur gelesen. Nur wenn Sie es einschalten, löscht das Programm die gelesene Code-Mail.
+- Die Postfächer werden nur gelesen. Nur wenn Sie es einschalten, löscht das Programm die gelesene Code-Mail.
 - Das Programm verbindet sich nur mit diesen Zielen:
   - dem eingetragenen Portal
-  - dem eingetragenen Mailserver
+  - den eingetragenen Mailservern (Anmeldecode und, wenn eingerichtet, Rechnungs-Postfach)
   - GitHub, beim ersten Start für die schnelle Fassung und für Updates (von Hand per Knopf oder, wenn eingeschaltet, automatisch)
   - der Überwachungsadresse, wenn eingetragen
 - Die Angaben aus der PDF für das Umbenennen werden lokal gelesen. Dafür wird nichts hochgeladen.
