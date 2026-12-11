@@ -130,6 +130,9 @@ Zugangsdaten und eine eigene Ablage. Die Freigabeliste ist gemeinsam.
 
 - Bei jedem Lauf werden neue Mails gelesen und ihre **PDF-Anhänge im Rechnungsordner** gespeichert, auf Wunsch in einem
   Unterordner wie `Postfach\{jahr}`. Mails ohne PDF bleiben unbeachtet.
+- **Filter (optional):** ein regulärer Ausdruck je Postfach, z. B. `rechnung|invoice`. Geholt werden dann nur Mails, deren
+  Betreff oder Absender passt, oder PDFs mit passendem Dateinamen (Groß-/Kleinschreibung egal). **Postfach testen** zeigt,
+  wie viele Mails der letzten Tage passen. Leer = alle Mails mit PDF.
 - Diese Rechnungen werden **nicht automatisch hochgeladen**. Sie stehen unter **Warten auf Freigabe**, in der Übersicht
   erscheint das Schild „✉ 3 freigeben“, und Windows meldet sich nach einem automatischen Lauf.
 - **Doppelklick** öffnet die PDF zum Prüfen.
